@@ -1,0 +1,21 @@
+{
+   "background": {
+      "page": "backgroundpage.html"
+   },
+   "content_scripts": [ {
+      "js": [ "content_script.js" ],
+      "matches": [ "http://*/", "http://*/layout" ]
+   } ],
+   "description": "CacheCleaner(논술)",
+   "icons": {
+      "128": "images/icon-128.png",
+      "16": "images/icon-16.png",
+      "32": "images/icon-32.png",
+      "48": "images/icon-48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw1wTSp7R/ihKhP0eHellW7Zhs7AjISEy7kvMYtvMMd6i7mn9WBIIFYA2ahVAtJVZELhOGMXG3ha/eFtTDFz1JopUV3GvSaEr1SydKxouvA4MFiRZUUk1Fy+/oskdBDxofn6Jd27YtTX53J2H+iyVSj71GrznhWVIISw7AowmydyTvbZij0BbX8I8K4xuNvR/GEJI72TcMGTIcNGcOjJYpxA/KrluYePnRLmyqLdcwREy0B/s2pkEuHwoWPBJQH522x5D2uJ2XBkWWxxy7zX2cSc+YhYv/BZ4JLlqSs9KeCuM9MWk2472jS2bIvlXFzwtv1tRZGvWYgrcuiKCh/d1BwIDAQAB",
+   "manifest_version": 2,
+   "name": "Uplus Cache Cleaner",
+   "permissions": [ "browsingData", "\u003Call_urls>" ],
+   "version": "1.7"
+}

@@ -1,0 +1,23 @@
+{
+  "scale": false,
+  "volume": false,
+  "toasts": false,
+  "power": false,
+  "wallpaper": false,
+  "icons": false,
+  "taskbar": false,
+  "taskbar_unpin": false,
+  "chromium": false,
+  "chrome": false,
+  "copyfiles": false,
+  "copy_dest": "",
+  "restart": false,
+  "eth": false,
+  "ip_mode": "static",
+  "monitor_sched": false,
+  "monitor_start": "23:00",
+  "monitor_end": "07:00",
+  "monitor_delete_at": "2025-12-08 00:00",
+  "browser_enable": false,
+  "browser_mode": "iron"
+}

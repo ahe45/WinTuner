@@ -1,0 +1,1 @@
+pyinstaller --clean --icon=artifacts/icon.ico --noconfirm --onefile --windowed --manifest=artifacts/WinTuner.manifest --uac-admin --add-data "artifacts/icon.ico;artifacts" --add-data "artifacts/WinTuner.manifest;artifacts" --distpath artifacts/dist --workpath artifacts/build main.py

@@ -1,0 +1,60 @@
+{
+   "checksum": "5fdf7fc2a3eee9b97d1d79d2c2f2c98d",
+   "roots": {
+      "bookmark_bar": {
+         "children": [ {
+            "date_added": "13003283815115659",
+            "id": "4",
+            "name": "Iron Forum",
+            "type": "url",
+            "url": "http://www.srware.net/forum/"
+         }, {
+            "date_added": "13106497969238505",
+            "id": "17",
+            "name": "Iron for Android",
+            "type": "url",
+            "url": "http://play.google.com/store/apps/details?id=org.iron.srware"
+         }, {
+            "date_added": "13098970049326290",
+            "id": "14",
+            "name": "Iron Extensions",
+            "type": "url",
+            "url": "http://iron-extensions.com/"
+         }, {
+            "date_added": "13003283827490175",
+            "id": "5",
+            "name": "bild.me - Imagehosting",
+            "type": "url",
+            "url": "http://www.bild.me/"
+         }, {
+            "date_added": "13125748613483307",
+            "id": "20",
+            "name": "IP-Secrets",
+            "type": "url",
+            "url": "http://ip-secrets.com/"
+         } ],
+         "date_added": "13003283766115659",
+         "date_modified": "13125748613483307",
+         "id": "1",
+         "name": "Bookmarks bar",
+         "type": "folder"
+      },
+      "other": {
+         "children": [  ],
+         "date_added": "13003283766116659",
+         "date_modified": "0",
+         "id": "2",
+         "name": "Other bookmarks",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [  ],
+         "date_added": "13003283766116659",
+         "date_modified": "0",
+         "id": "3",
+         "name": "Mobile bookmarks",
+         "type": "folder"
+      }
+   },
+   "version": 1
+}
