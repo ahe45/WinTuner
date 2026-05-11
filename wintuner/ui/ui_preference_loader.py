@@ -98,6 +98,10 @@ def _load_wifi_prefs(window, checks: dict) -> None:
     if isinstance(wifi_ssid, str):
         window.ent_wifi_ssid.setText(wifi_ssid)
 
+    wifi_password = checks.get("wifi_password")
+    if isinstance(wifi_password, str):
+        window.ent_wifi_password.setText(wifi_password)
+
 
 def _load_wallpaper_prefs(window, checks: dict) -> None:
     wallpaper_mode = checks.get("wallpaper_mode")

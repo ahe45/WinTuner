@@ -22,6 +22,7 @@ def collect_ui_prefs(window, existing: dict | None = None) -> dict:
             "wifi_forget": window.chk_wifi_forget.isChecked(),
             "wifi_profile": window.chk_wifi_profile.isChecked(),
             "wifi_ssid": window.ent_wifi_ssid.text().strip(),
+            "wifi_password": window.ent_wifi_password.text(),
             "monitor_sched": window.chk_monitor.isChecked(),
             "browser_enable": window.chk_browser_enable.isChecked(),
         }
