@@ -37,8 +37,6 @@ def main() -> None:
     apply_window_effects(window, is_dark)
     if icon_path:
         window.setWindowIcon(QIcon(str(icon_path)))
-    window.setMinimumSize(1350, 760)
-    window.resize(1350, 760)
     window.show()
     sys.exit(app.exec())
 

@@ -6,3 +6,6 @@ build/
 dist/
 artifacts/build/
 artifacts/dist/
+artifacts/build_build/
+artifacts/dist_build/
+data/settings/wallpaper_custom.*

@@ -5,6 +5,8 @@ from pathlib import Path
 
 from wintuner.core.commands import run
 from wintuner.core.registry import set_reg_dword
+from wintuner.core.shell_notify import broadcast_shell_change
+from wintuner.core.wallpaper import configure_wallpaper, set_wallpaper_to_solid_black
 
 
 def restart_explorer() -> None:
@@ -78,28 +80,6 @@ def set_display_scale_100() -> None:
         winreg.CloseKey(key)
 
 
-def set_wallpaper_to_solid_black() -> None:
-    import winreg
-
-    try:
-        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Control Panel\Colors", 0, winreg.KEY_SET_VALUE)
-        winreg.SetValueEx(key, "Background", 0, winreg.REG_SZ, "0 0 0")
-        winreg.CloseKey(key)
-    except Exception:
-        pass
-
-    try:
-        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Control Panel\Desktop", 0, winreg.KEY_SET_VALUE)
-        winreg.SetValueEx(key, "Wallpaper", 0, winreg.REG_SZ, "")
-        winreg.SetValueEx(key, "WallpaperStyle", 0, winreg.REG_SZ, "0")
-        winreg.SetValueEx(key, "TileWallpaper", 0, winreg.REG_SZ, "0")
-        winreg.CloseKey(key)
-    except Exception:
-        pass
-
-    ctypes.windll.user32.SystemParametersInfoW(20, 0, "", 3)
-
-
 def hide_desktop_icons() -> None:
     import winreg
 
@@ -123,7 +103,7 @@ def hide_desktop_icons() -> None:
     for desktop_dir in _desktop_dirs():
         _clear_directory_contents(desktop_dir)
 
-    _broadcast_shell_change()
+    broadcast_shell_change()
 
 
 def taskbar_tweaks() -> None:
@@ -153,7 +133,7 @@ def taskbar_hide_search_news_widgets_taskview_enforced() -> None:
         0,
         force_64=True,
     )
-    _broadcast_shell_change()
+    broadcast_shell_change()
 
 
 def taskbar_unpin_all() -> None:
@@ -214,24 +194,4 @@ def _delete_registry_tree(hive, subkey: str) -> None:
     try:
         winreg.DeleteKey(hive, subkey)
     except OSError:
-        pass
-
-
-def _broadcast_shell_change() -> None:
-    try:
-        hwnd_broadcast = 0xFFFF
-        wm_settingchange = 0x1A
-        smto_normal = 0x0000
-        for param in ("TraySettings", "Policy", "ShellState"):
-            ctypes.windll.user32.SendMessageTimeoutW(
-                hwnd_broadcast,
-                wm_settingchange,
-                0,
-                param,
-                smto_normal,
-                2000,
-                None,
-            )
-        ctypes.windll.shell32.SHChangeNotify(0x08000000, 0x0000, None, None)
-    except Exception:
         pass

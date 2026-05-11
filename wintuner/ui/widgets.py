@@ -1,22 +1,25 @@
 from PySide6.QtCore import QObject, Signal
-from PySide6.QtWidgets import QLineEdit
+
+from wintuner.ui.combo_widgets import (
+    CenteredComboBox,
+    CenteredComboDelegate,
+    PathComboBox,
+    PositionedComboBox,
+)
+from wintuner.ui.ip_input import IPInput
 
 
 class LogEmitter(QObject):
     message = Signal(str)
+    current_task = Signal(str)
     finished = Signal(bool)
 
 
-class IPInput(QLineEdit):
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.setPlaceholderText("192.168.0.1")
-        self.setMinimumWidth(210)
-        self.setMinimumHeight(26)
-
-    def get(self) -> str:
-        value = self.text().strip()
-        return value if value else ""
-
-    def set(self, value: str) -> None:
-        self.setText(value.strip() if isinstance(value, str) else "")
+__all__ = [
+    "CenteredComboBox",
+    "CenteredComboDelegate",
+    "IPInput",
+    "LogEmitter",
+    "PathComboBox",
+    "PositionedComboBox",
+]
