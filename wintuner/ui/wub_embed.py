@@ -23,8 +23,14 @@ class WubEmbedController:
         self.path = None
         self.embed_token = 0
         self.embedded = False
+        self._closing = False
+        app = QApplication.instance()
+        if app is not None:
+            app.aboutToQuit.connect(self.shutdown)
 
     def run(self) -> None:
+        if self._closing:
+            return
         if self.host is None:
             self._run_external()
             return
@@ -84,12 +90,51 @@ class WubEmbedController:
         wub_winapi.move_child_window(hwnd, width, height)
 
     def _run_external(self) -> None:
-        ok, msg = core.run_wub_exe(self.log)
-        if ok:
-            self.status_label.setText("Windows Update Blocker 실행됨")
+        if self._closing:
             return
-        self.status_label.setText("설정 도구를 찾을 수 없음")
-        QMessageBox.warning(self.parent, "Wub 실행", msg)
+        if self.proc and self.proc.poll() is None:
+            return
+        path = os.path.join(core.get_app_dir(), "data", "Wub", "Wub_x64.exe")
+        try:
+            self.proc = subprocess.Popen([path], shell=False, cwd=os.path.dirname(path))
+            self.path = path
+            self.status_label.setText("Windows Update Blocker 실행됨")
+            self.log(f"[OK] Wub 실행: {path}")
+            return
+        except Exception as exc:
+            self.status_label.setText("설정 도구 실행 실패")
+            QMessageBox.warning(self.parent, "Wub 실행", f"Wub 실행 실패: {exc}")
+
+    def shutdown(self) -> None:
+        """Stop only the Wub process launched by this controller."""
+        self._closing = True
+        self.embed_token += 1  # Invalidate delayed window-attachment callbacks.
+        proc = self.proc
+        if proc is None:
+            return
+        try:
+            if proc.poll() is None:
+                try:
+                    hwnd = self.hwnd or self._find_window_by_pid(proc.pid)
+                    if hwnd:
+                        wub_winapi.request_close_window(hwnd, proc.pid)
+                except Exception as exc:
+                    self.log(f"[WARN] Wub 창 닫기 요청 실패, 프로세스 종료 시도: {exc}")
+                try:
+                    proc.wait(timeout=1)
+                except subprocess.TimeoutExpired:
+                    proc.terminate()
+                    try:
+                        proc.wait(timeout=1)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        proc.wait(timeout=1)
+            self.proc = None
+            self.hwnd = None
+            self.embedded = False
+            self.log("[OK] WinTuner가 실행한 Wub 종료 완료")
+        except Exception as exc:
+            self.log(f"[WARN] Wub 종료 실패: {exc}")
 
     def _attach_window(self) -> None:
         if self.host is None or not self.proc:

@@ -1,4 +1,5 @@
 from PySide6.QtWidgets import QHBoxLayout, QPushButton, QSizePolicy, QWidget
+from wintuner.ui.sections_app_control import create_app_control_section
 
 
 def create_footer(window) -> QWidget:
@@ -21,6 +22,7 @@ def create_footer(window) -> QWidget:
     window.btn_stop.clicked.connect(window._on_stop)
     footer_layout.addWidget(window.btn_select_all)
     footer_layout.addWidget(window.btn_clear_all)
+    footer_layout.addWidget(create_app_control_section(window))
     footer_layout.addStretch(1)
     footer_layout.addWidget(window.btn_run)
     footer_layout.addWidget(window.btn_stop)

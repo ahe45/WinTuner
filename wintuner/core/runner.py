@@ -107,7 +107,15 @@ class TaskRunner(TaskActions):
             self._apply_wifi_profile(selection.wifi_ssid, selection.wifi_password)
 
         if selection.do_chromium_autofill:
-            self._run_with_timeout("Iron 캐시클리어 설치 및 자동완성 끄기", TASKS["chromium_disable_autofill"])
+            # Browser configuration must finish before subsequent tasks can run.
+            if not self._stop:
+                title = "Iron 설정 반영 및 확장 자동 로드 설정"
+                self._set_current_task(title)
+                try:
+                    TASKS["chromium_disable_autofill"](log_fn=self.log)
+                    self.log(f"[OK] {title}")
+                except Exception as exc:
+                    self.log(f"[WARN] {title} 실패: {exc}")
         if selection.do_chrome_autofill:
             self._run_with_timeout("크롬 자동완성 끄기", TASKS["chrome_disable_autofill"])
 

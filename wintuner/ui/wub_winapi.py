@@ -5,6 +5,23 @@ import ctypes.wintypes
 WUB_HOST_MIN_WIDTH = 360
 
 
+def request_close_window(hwnd: int, pid: int) -> bool:
+    """Post WM_CLOSE only if the window still belongs to our process."""
+    user32 = ctypes.windll.user32
+    HWND = ctypes.wintypes.HWND
+    DWORD = ctypes.wintypes.DWORD
+    user32.GetWindowThreadProcessId.argtypes = [HWND, ctypes.POINTER(DWORD)]
+    user32.GetWindowThreadProcessId.restype = DWORD
+    user32.PostMessageW.argtypes = [HWND, ctypes.wintypes.UINT,
+                                   ctypes.wintypes.WPARAM, ctypes.wintypes.LPARAM]
+    user32.PostMessageW.restype = ctypes.wintypes.BOOL
+    owner = DWORD()
+    user32.GetWindowThreadProcessId(HWND(int(hwnd)), ctypes.byref(owner))
+    if owner.value != pid:
+        return False
+    return bool(user32.PostMessageW(HWND(int(hwnd)), 0x0010, 0, 0))
+
+
 def move_child_window(hwnd: int, width: int, height: int) -> None:
     user32 = ctypes.windll.user32
     HWND = ctypes.wintypes.HWND

@@ -122,6 +122,11 @@ class WinTunerWindow(QMainWindow):
     def _on_run_wub(self):
         self.wub_controller.run()
 
+    def closeEvent(self, event):
+        super().closeEvent(event)
+        if event.isAccepted():
+            self.wub_controller.shutdown()
+
     def eventFilter(self, obj, event):
         if hasattr(self, "wub_controller") and self.wub_controller.handle_event_filter(obj, event):
             return True
@@ -181,7 +186,7 @@ class WinTunerWindow(QMainWindow):
 
     def _on_change_browser_mode(self):
         if self.rb_browser_iron.isChecked():
-            self._append_log("[브라우저 설정] Iron 캐시/자동완성 끄기 선택")
+            self._append_log("[브라우저 설정] Iron 설정 반영 및 확장 자동 로드 선택")
         elif self.rb_browser_chrome.isChecked():
             self._append_log("[브라우저 설정] 크롬 자동완성 끄기 선택")
 

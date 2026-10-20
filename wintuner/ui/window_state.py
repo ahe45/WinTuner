@@ -59,6 +59,7 @@ def run_locked_widgets(window):
         "power_mode_box",
         "browser_box",
         "copy_box",
+        "app_control_box",
         "monitor_box",
         "wub_box",
         "net_box",

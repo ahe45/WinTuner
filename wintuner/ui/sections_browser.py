@@ -14,6 +14,11 @@ def create_browser_section(window) -> QGroupBox:
 
     browser_row = QHBoxLayout()
     window.rb_browser_iron = QRadioButton("Iron (Chromium)", browser_box)
+    window.rb_browser_iron.setToolTip(
+        "Iron 종료 후 적용하세요. Preferences를 덮어쓰고 Default\\Extensions를 전체 교체합니다. "
+        "기존 바탕화면 Iron 바로가기를 정리하고 온라인 논술채점 시스템 바로가기를 만듭니다. 이 바로가기로 실행하면 "
+        "확장을 로드하고 http://192.168.0.251에 키오스크 모드로 접속합니다."
+    )
     window.rb_browser_chrome = QRadioButton("Chrome", browser_box)
     window.rb_browser_iron.setChecked(True)
     window.rb_browser_iron.toggled.connect(window._on_change_browser_mode)

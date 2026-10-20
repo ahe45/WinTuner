@@ -2,6 +2,24 @@ import sys
 import ctypes
 from pathlib import Path
 
+# A read-only check for the actual packaged executable, before UAC relaunch,
+# Defender exclusions, external utilities, or any machine-setting actions.
+if "--verify-startup" in sys.argv:
+    from wintuner.startup_check import verify_startup
+
+    raise SystemExit(verify_startup(sys.argv[sys.argv.index("--verify-startup") + 1:]))
+
+if "--verify-test-host-guard" in sys.argv:
+    from wintuner.app_control_selftest import verify_selftest_guard
+
+    arguments = sys.argv[sys.argv.index("--verify-test-host-guard") + 1:]
+    raise SystemExit(verify_selftest_guard(arguments[0]) if len(arguments) == 1 else 2)
+
+if "--app-control-self-test" in sys.argv or "--app-control-crash-probe" in sys.argv:
+    from wintuner.app_control_selftest import run_selftest_gui
+
+    raise SystemExit(run_selftest_gui(crash_child="--app-control-crash-probe" in sys.argv))
+
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 

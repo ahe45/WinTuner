@@ -1,7 +1,16 @@
+﻿param([string]$OutputDirectory = "artifacts\dist")
 $ErrorActionPreference = "Stop"
 
 $Root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$Dist = Join-Path $Root "artifacts\dist"
+$Dist = [IO.Path]::GetFullPath((Join-Path $Root $OutputDirectory))
+$outputPrefix = $Root.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+if (-not $Dist.StartsWith($outputPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+    throw "Build output must be inside the project root."
+}
+if ((Split-Path -Parent $Dist) -ne (Join-Path $Root "artifacts") -or
+    (Split-Path -Leaf $Dist) -notmatch '^(dist|release)([-_][a-zA-Z0-9_-]+)?$') {
+    throw "Use an artifacts/dist or artifacts/release output folder (an optional suffix is allowed)."
+}
 $Work = Join-Path $Root "artifacts\build"
 
 function Remove-TreeInsideRoot([string]$PathToRemove) {
@@ -10,7 +19,8 @@ function Remove-TreeInsideRoot([string]$PathToRemove) {
     }
 
     $resolved = (Resolve-Path -LiteralPath $PathToRemove).Path
-    if (-not $resolved.StartsWith($Root, [System.StringComparison]::OrdinalIgnoreCase)) {
+    $rootPrefix = $Root.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+    if (-not $resolved.StartsWith($rootPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
         throw "Refusing to remove path outside project root: $resolved"
     }
 
@@ -55,12 +65,19 @@ Remove-TreeInsideRoot $Work
 New-Item -ItemType Directory -Force -Path $Dist | Out-Null
 
 Push-Location $Root
+$previousDist = $env:WINTUNER_DIST_DIR
 try {
+    $env:WINTUNER_DIST_DIR = $Dist
     & $python -m PyInstaller --clean --noconfirm main.spec
     if ($LASTEXITCODE -ne 0) {
         throw "PyInstaller build failed with exit code $LASTEXITCODE"
     }
+    & $python (Join-Path $Root "scripts\verify_frozen_startup.py") (Join-Path $Dist "WinTuner.exe")
+    if ($LASTEXITCODE -ne 0) {
+        throw "Packaged executable startup check failed. Build is not ready for release."
+    }
 } finally {
+    $env:WINTUNER_DIST_DIR = $previousDist
     Pop-Location
 }
 

@@ -8,4 +8,24 @@ artifacts/build/
 artifacts/dist/
 artifacts/build_build/
 artifacts/dist_build/
+artifacts/verification/
+artifacts/release/
+artifacts/release-*/
+artifacts/test-assets/
+artifacts/WinTuner-AppControl-Test.zip
 data/settings/wallpaper_custom.*
+
+# Local project archives and tool caches
+/wintuner.zip
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated Chromium profile caches and diagnostic logs
+/data/sub/chromium/Cache/
+/data/sub/chromium/Code Cache/
+/data/sub/chromium/GPUCache/
+/data/sub/chromium/Session Storage/
+/data/sub/chromium/History Provider Cache
+/data/sub/chromium/**/LOG
+/data/sub/chromium/**/LOG.old
